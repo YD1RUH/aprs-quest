@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>APRS Quest // 8-bit APRS for Android &amp; Windows</title>
+  <meta name="description" content="APRS Quest: free APRS client, digipeater and iGate with a built-in soundmodem, offline maps and an 8-bit interface. Android and Windows.">
+  <meta name="theme-color" content="#010a18">
+  <meta property="og:title" content="APRS Quest">
+  <meta property="og:description" content="APRS client, digipeater and iGate with a built-in soundmodem. Android and Windows.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23010a18'/><path d='M16 4 28 27H4Z' fill='none' stroke='%2300c8ff' stroke-width='2'/><circle cx='16' cy='20' r='3' fill='%23ffd93d'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;800;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="scene" aria-hidden="true"></canvas>
+  <div class="crt" aria-hidden="true"></div>
+
+  <header class="hud">
+    <a class="brand" href="#top">▲ APRS QUEST</a>
+    <nav>
+      <a href="#about">Briefing</a>
+      <a href="#features">Features</a>
+      <a href="#screens">Screens</a>
+      <a href="#download">Download</a>
+      <a href="#install">Install</a>
+      <a href="#licence">Licence</a>
+    </nav>
+    <div class="clock"><span id="utc">--:--:--</span> UTC</div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <p class="tag blink">■ NEW STATION ON FREQUENCY · VERSION 1.0</p>
+      <h1 class="glitch" data-text="APRS QUEST">APRS QUEST</h1>
+      <p class="sub">CLIENT · DIGIPEATER · iGATE · SOUNDMODEM</p>
+      <p class="typed"><span id="typed">N0CALL-7&gt;APZQST:=Hello APRS!</span><span class="cursor">█</span></p>
+      <div class="actions">
+        <a class="btn" href="downloads/AprsQuest-1.0.0.apk" download>Android APK</a>
+        <a class="btn" href="downloads/AprsQuest-1.0.0-win64.zip" download>Windows ZIP</a>
+        <a class="btn alt" href="#features">See features</a>
+      </div>
+      <p class="scrollhint">▼ SCROLL TO DESCEND ▼</p>
+    </section>
+
+    <section id="about" class="panel">
+      <h2><span>01</span> Mission Briefing</h2>
+      <p>APRS Quest is a free APRS station in one app, dressed as an 8-bit game. Build your character, enter your callsign, connect a radio or APRS-IS, and watch packets hop across the map.</p>
+      <dl class="dossier">
+        <div><dt>Platforms</dt><dd>Android 9+ (arm64) · Windows 10/11 (64-bit)</dd></div>
+        <div><dt>Soundmodem</dt><dd>Dire Wolf, built in</dd></div>
+        <div><dt>Languages</dt><dd>English · Indonesia · 日本語</dd></div>
+        <div><dt>Price</dt><dd>Free, GPL-2.0-or-later</dd></div>
+      </dl>
+    </section>
+
+    <section id="features" class="panel xl">
+      <h2><span>02</span> Arsenal // Features</h2>
+      <div class="cards">
+        <article><h3>Three roles</h3><p>Client, digipeater, or both. iGate to and from APRS-IS.</p></article>
+        <article><h3>Built-in soundmodem</h3><p>1200 AFSK and 300 baud, plus 9600 on Windows. Start and stop it with one button.</p></article>
+        <article><h3>Radio links</h3><p>Soundmodem, KISS TCP, KISS serial TNC, or internet only.</p></article>
+        <article><h3>CAT and PTT</h3><p>Hamlib CAT control. PTT by VOX, RTS, DTR, CM108 or CAT. USB OTG on Android.</p></article>
+        <article><h3>Maps, online or offline</h3><p>OpenStreetMap and other sources, tile cache, GeoJSON and Shapefile layers.</p></article>
+        <article><h3>Navigation</h3><p>Routing over your own line layers with GPX export. Heading-up compass view on Android.</p></article>
+        <article><h3>Spectrum and waterfall</h3><p>See the signal and the modem tones while you listen.</p></article>
+        <article><h3>Chat quest</h3><p>APRS messaging with pixel-art characters.</p></article>
+        <article><h3>Servers</h3><p>KISS TCP and AGW servers for your other software.</p></article>
+        <article><h3>8-bit style</h3><p>Seven themes, packet animations and chiptune sounds.</p></article>
+        <article><h3>Demo mode</h3><p>Try it with simulated packets. Nothing is transmitted.</p></article>
+        <article><h3>Safe by default</h3><p>Transmit stays off until you enable it.</p></article>
+      </div>
+    </section>
+
+    <section id="screens" class="panel xl">
+      <h2><span>03</span> Recon Archive // Screens</h2>
+      <figure><img data-zoom src="img/win-map.jpg" width="1264" height="761" alt="Map with demo stations, spectrum, waterfall and packet log on Windows"><figcaption>Station map, waterfall and packet log (demo data)</figcaption></figure>
+      <div class="grid two">
+        <figure><img loading="lazy" data-zoom src="img/win-chat.jpg" width="1264" height="761" alt="Chat window with pixel characters"><figcaption>Chat quest</figcaption></figure>
+        <figure><img loading="lazy" data-zoom src="img/win-settings.jpg" width="1264" height="761" alt="Radio settings in the green theme"><figcaption>Radio settings, Green Hacker theme</figcaption></figure>
+        <figure><img loading="lazy" data-zoom src="img/win-amber.jpg" width="1264" height="761" alt="Main window in the amber theme"><figcaption>Amber theme</figcaption></figure>
+        <figure><img loading="lazy" data-zoom src="img/win-splash.jpg" width="1264" height="761" alt="Pixel-art opening screen"><figcaption>Opening screen</figcaption></figure>
+      </div>
+      <h3>Android</h3>
+      <div class="grid phones">
+        <figure><img loading="lazy" data-zoom src="img/android-map.jpg" width="540" height="1140" alt="Android map with an offline layer of Indonesia"><figcaption>Offline layer, country view</figcaption></figure>
+        <figure><img loading="lazy" data-zoom src="img/android-roads.jpg" width="540" height="1140" alt="Android map with an offline road layer of Jakarta"><figcaption>Offline road layer</figcaption></figure>
+      </div>
+      <p class="note">Map data © OpenStreetMap contributors.</p>
+    </section>
+
+    <section id="download" class="panel">
+      <h2><span>04</span> Supply Drop // Download 1.0</h2>
+      <div class="downloads">
+        <article>
+          <h3>Android</h3>
+          <p>APK · 3.9 MB · Android 9+ · arm64</p>
+          <a class="btn" href="downloads/AprsQuest-1.0.0.apk" download>Download APK</a>
+        </article>
+        <article>
+          <h3>Windows</h3>
+          <p>ZIP · 5.1 MB · Windows 10/11 64-bit</p>
+          <a class="btn" href="downloads/AprsQuest-1.0.0-win64.zip" download>Download ZIP</a>
+        </article>
+      </div>
+      <h3>SHA-256 checksums</h3>
+      <dl class="hashes">
+        <div><dt>AprsQuest-1.0.0.apk</dt><dd>a7a133ac47d5d4817d5c93625a609746f8b43886688e379b6006833a4bff86b5</dd></div>
+        <div><dt>AprsQuest-1.0.0-win64.zip</dt><dd>fbe75cd5528713f428ca5944889307c7bd889e31f9ba4203be23c0b3ed186073</dd></div>
+        <div><dt>AprsQuest-1.0.0-source.zip</dt><dd>c3fb0445cbc260880926b02b00419489938d7741340aa8f2c35613db8aad9433</dd></div>
+      </dl>
+    </section>
+
+    <section id="install" class="panel">
+      <h2><span>05</span> Field Manual // Install</h2>
+      <div class="grid two">
+        <div>
+          <h3>Android</h3>
+          <ol>
+            <li>Download the APK on your phone.</li>
+            <li>Open it and allow your browser to install apps when Android asks.</li>
+            <li>Allow location and microphone access.</li>
+            <li>Build your character and enter your callsign.</li>
+          </ol>
+        </div>
+        <div>
+          <h3>Windows</h3>
+          <ol>
+            <li>Extract the ZIP.</li>
+            <li>Run <b>AprsQuest.exe</b>. No installer is needed.</li>
+            <li>The file is not code-signed. If SmartScreen appears, check the SHA-256, then choose <b>More info → Run anyway</b>.</li>
+            <li>Antivirus software may flag it because it extracts the soundmodem program.</li>
+          </ol>
+        </div>
+      </div>
+      <p class="warn">Transmitting on amateur radio frequencies requires a valid licence. Enable the time-out timer on your radio. Do not operate the app while driving.</p>
+    </section>
+
+    <section id="licence" class="panel">
+      <h2><span>06</span> Licence &amp; Credits</h2>
+      <p>APRS Quest is licensed under the GNU General Public License, version 2 or later, with no warranty. It includes Dire Wolf by WB2OSZ, Hamlib, Dear ImGui, APRS symbols by OH7LZB and others, the DotGothic16 font, and more.</p>
+      <div class="actions">
+        <a class="btn alt" href="downloads/LICENSES.txt">All licences</a>
+        <a class="btn alt" href="downloads/AprsQuest-1.0.0-source.zip" download>Source code (44 MB)</a>
+        <a class="btn alt" href="downloads/SHA256SUMS.txt">Checksums</a>
+      </div>
+    </section>
+
+    <section id="comms" class="panel">
+      <h2><span>07</span> Comms Channels</h2>
+      <div class="actions">
+        <a class="btn" href="https://github.com/YD1RUH" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn" href="https://youtube.com/@yd1ruh" target="_blank" rel="noopener">YouTube</a>
+        <a class="btn alt" href="https://patreon.com/YD1RUH" target="_blank" rel="noopener">Support on Patreon</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>73 DE YD1RUH · APRS QUEST 1.0 · END OF TRANSMISSION</footer>
+
+  <dialog id="lightbox"><img alt=""><form method="dialog"><button>✕ CLOSE</button></form></dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
