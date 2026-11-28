@@ -22,10 +22,14 @@
     <a class="brand" href="#top">▲ APRS QUEST</a>
     <nav>
       <a href="#trailer">Trailer</a>
+      <a href="#routing">Routing</a>
+      <a href="#elevation">Elevation</a>
       <a href="#about">Briefing</a>
       <a href="#features">Features</a>
       <a href="#screens">Screens</a>
       <a href="#download">Download</a>
+      <a href="#sample">Sample data</a>
+      <a href="guide.html">Guide</a>
       <a href="#install">Install</a>
       <a href="#licence">Licence</a>
     </nav>
@@ -58,6 +62,44 @@
       </video>
     </section>
 
+    <section id="routing" class="panel xl">
+      <h2><span>▶</span> Route Quest // Routing</h2>
+      <video controls playsinline preload="none" poster="media/routing-poster.jpg" width="1280" height="720">
+        <source src="media/routing.mp4" type="video/mp4">
+        <a href="media/routing.mp4">Download the routing video</a>
+      </video>
+      <p>Plan a route on your own road layer, without an internet routing service. Load a Shapefile or GeoJSON line layer, press <b>ROUTE</b>, click your points and press <b>ENGAGE</b>.</p>
+      <div class="cards">
+        <article><h3>Many stops</h3><p>A, B, C and more: one route and the total distance.</p></article>
+        <article><h3>Vehicle or free</h3><p>Obey one-way roads, or use every line in both directions.</p></article>
+        <article><h3>GPX export</h3><p>Take the route to your other devices.</p></article>
+        <article><h3>Follow it on Android</h3><p>Heading-up map that follows your position.</p></article>
+      </div>
+      <p class="note">Check road signs, not only the app. Map data © OpenStreetMap contributors.</p>
+    </section>
+
+    <section id="elevation" class="panel xl">
+      <h2><span>▶</span> Elevation Quest // Terrain &amp; Line of Sight</h2>
+      <video controls playsinline preload="none" poster="media/elevation-poster.jpg" width="1280" height="720">
+        <source src="media/elevation.mp4" type="video/mp4">
+        <a href="media/elevation.mp4">Download the elevation profile video</a>
+      </video>
+      <p>See whether the ground lets your signal through. APRS Quest reads DTED elevation data, shades the terrain over the map and draws the profile between two points.</p>
+      <ol>
+        <li>Tick <b>DTED</b> on the map and choose your DTED zip file (needed only once).</li>
+        <li>Press <b>ELEVATION</b>, then click point A and point B.</li>
+        <li>For each point use the DTED ground height, or type the antenna height in metres above sea level.</li>
+        <li>Press <b>Show</b>. Drag the slider to see where the path is blocked and by how much.</li>
+      </ol>
+      <div class="cards">
+        <article><h3>Contour lines</h3><p>Every 25, 50, 100, 150 or 200 m.</p></article>
+        <article><h3>Line of sight</h3><p>Ground, sight line and clearance along the path, with earth curvature (k=4/3).</p></article>
+        <article><h3>3D view</h3><p>While the profile is open: hold the middle mouse button and drag. On Android, twist or drag with two fingers.</p></article>
+        <article><h3>What it is for</h3><p>Repeater and digipeater sites, VHF/UHF link planning, antenna height, SAR and field work, hiking.</p></article>
+      </div>
+      <p class="warn">The result is an estimate. DTED level 0 is a grid of about 900 m, and trees, buildings and the Fresnel zone are not included. DTED data is not bundled with the app: get the <a href="#sample">sample data</a> and read the <a href="guide.html#dted">guide</a>.</p>
+    </section>
+
     <section id="about" class="panel">
       <h2><span>01</span> Mission Briefing</h2>
       <p>APRS Quest is a free APRS station in one app, dressed as an 8-bit game. Build your character, enter your callsign, connect a radio or APRS-IS, and watch packets hop across the map.</p>
@@ -78,6 +120,7 @@
         <article><h3>CAT and PTT</h3><p>Hamlib CAT control. PTT by VOX, RTS, DTR, CM108 or CAT. USB OTG on Android.</p></article>
         <article><h3>Maps, online or offline</h3><p>OpenStreetMap and other sources, tile cache, GeoJSON and Shapefile layers.</p></article>
         <article><h3>Navigation</h3><p>Routing over your own line layers with GPX export. Heading-up compass view on Android.</p></article>
+        <article><h3>Terrain and line of sight</h3><p>DTED relief, contour lines, elevation profile between two points and a 3D view.</p></article>
         <article><h3>Spectrum and waterfall</h3><p>See the signal and the modem tones while you listen.</p></article>
         <article><h3>Chat quest</h3><p>APRS messaging with pixel-art characters.</p></article>
         <article><h3>Servers</h3><p>KISS TCP and AGW servers for your other software.</p></article>
@@ -114,16 +157,37 @@
         </article>
         <article>
           <h3>Windows</h3>
-          <p>ZIP · 5.1 MB · Windows 10/11 64-bit</p>
+          <p>ZIP · 5.2 MB · Windows 10/11 64-bit</p>
           <a class="btn" href="downloads/AprsQuest-1.0.0-win64.zip" download>Download ZIP</a>
         </article>
       </div>
       <h3>SHA-256 checksums</h3>
       <dl class="hashes">
-        <div><dt>AprsQuest-1.0.0.apk</dt><dd>a7a133ac47d5d4817d5c93625a609746f8b43886688e379b6006833a4bff86b5</dd></div>
-        <div><dt>AprsQuest-1.0.0-win64.zip</dt><dd>fbe75cd5528713f428ca5944889307c7bd889e31f9ba4203be23c0b3ed186073</dd></div>
-        <div><dt>AprsQuest-1.0.0-source.zip</dt><dd>c3fb0445cbc260880926b02b00419489938d7741340aa8f2c35613db8aad9433</dd></div>
+        <div><dt>AprsQuest-1.0.0.apk</dt><dd>ed265fe64f77ef3c8fba9f309c5f274232949f4803285fabfc595c3ab9962b3b</dd></div>
+        <div><dt>AprsQuest-1.0.0-win64.zip</dt><dd>d8d2945a191ce3048217c25476f6ff5ee2b711009fada86ad073303e533dc4cb</dd></div>
+        <div><dt>AprsQuest-1.0.0-source.zip</dt><dd>afcd9f67905f68d6e73e0833cdf2a9069e2de342a50648a9d1b275fe52499242</dd></div>
       </dl>
+    </section>
+
+    <section id="sample" class="panel">
+      <h2><span>▼</span> Training Ground // Sample Data</h2>
+      <p>Two free data sets to try routing and the elevation profile. Neither is included in the app.</p>
+      <div class="downloads">
+        <article>
+          <h3>Roads of Indonesia</h3>
+          <p>Shapefile · ZIP 426 MB · 760 MB extracted</p>
+          <a class="btn" href="https://github.com/YD1RUH/aprs-quest/releases/download/sample-data/sample-roads-indonesia.zip">Download roads</a>
+        </article>
+        <article>
+          <h3>World elevation</h3>
+          <p>DTED level 0 · ZIP 228 MB · keep it zipped</p>
+          <a class="btn" href="https://github.com/airsoftnorge/DTED0-World/archive/refs/heads/main.zip">Download DTED</a>
+        </article>
+      </div>
+      <div class="actions">
+        <a class="btn alt" href="guide.html">How to use them</a>
+      </div>
+      <p class="note">Roads © OpenStreetMap contributors, ODbL 1.0, extract by Geofabrik (2019). Elevation set published by <a href="https://github.com/airsoftnorge/DTED0-World">airsoftnorge/DTED0-World</a>.</p>
     </section>
 
     <section id="install" class="panel">

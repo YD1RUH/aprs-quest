@@ -153,3 +153,7 @@ dialog button { margin-top: 10px; width: 100%; padding: 8px; background: none; c
   .glitch::before, .glitch::after { display: none; }
   .cursor, .blink { animation: none; }
 }
+video + p { margin-top: 16px; }
+ol + .cards { margin-top: 16px; }
+.panel a:not(.btn) { color: var(--gold); }
+main > #get.panel:first-child { margin-top: 90px; }

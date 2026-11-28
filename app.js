@@ -50,7 +50,8 @@
   const music = document.getElementById('theme');
   const button = document.getElementById('music');
   const slider = document.getElementById('music-vol');
-  const trailer = document.querySelector('video');
+  const videos = [...document.querySelectorAll('video')];
+  const silent = () => videos.every((v) => v.paused);
   const load = (key) => { try { return localStorage.getItem(key); } catch { return null; } };
   const keep = (key, value) => { try { localStorage.setItem(key, value); } catch { /* optional */ } };
   let wanted = load('music') !== 'off';
@@ -59,26 +60,29 @@
   const label = () => {
     button.setAttribute('aria-pressed', String(wanted));
     // "TAP" means the browser is still waiting for a first interaction.
-    button.textContent = !wanted ? '♫ OFF' : music.paused && trailer.paused ? '♫ TAP' : '♫ ON';
+    button.textContent = !wanted ? '♫ OFF' : music.paused && silent() ? '♫ TAP' : '♫ ON';
   };
   const sync = () => {
-    if (wanted && trailer.paused) music.play().then(label, label);
+    if (wanted && silent()) music.play().then(label, label);
     else music.pause();
     label();
   };
   button.addEventListener('click', () => {
     // A click while autoplay is blocked starts the music instead of switching it off.
-    if (!(wanted && music.paused && trailer.paused)) wanted = !wanted;
+    if (!(wanted && music.paused && silent())) wanted = !wanted;
     keep('music', wanted ? 'on' : 'off');
     sync();
   });
   slider.addEventListener('input', () => { keep('music-vol', slider.value); volume(); });
   const unlock = (e) => {
-    if (e.target !== button && e.target !== trailer && wanted && music.paused) sync();
+    if (e.target !== button && !videos.includes(e.target) && wanted && music.paused) sync();
   };
   for (const type of ['pointerup', 'keydown', 'touchend']) addEventListener(type, unlock, { capture: true, passive: true });
-  // The trailer has its own sound track.
-  for (const type of ['play', 'pause', 'ended']) trailer.addEventListener(type, sync);
+  // The videos have their own sound track; only one plays at a time.
+  for (const video of videos) {
+    video.addEventListener('play', () => videos.forEach((other) => { if (other !== video) other.pause(); }));
+    for (const type of ['play', 'pause', 'ended']) video.addEventListener(type, sync);
+  }
   volume();
   sync();
 

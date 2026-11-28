@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>APRS Quest // Guide: Shapefile and DTED</title>
+  <meta name="description" content="How to use Shapefile road layers and DTED elevation data in APRS Quest on Windows and Android.">
+  <meta name="theme-color" content="#010a18">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23010a18'/><path d='M16 4 28 27H4Z' fill='none' stroke='%2300c8ff' stroke-width='2'/><circle cx='16' cy='20' r='3' fill='%23ffd93d'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;800;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="crt" aria-hidden="true"></div>
+
+  <header class="hud">
+    <a class="brand" href="index.html">▲ APRS QUEST</a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="#get">Get data</a>
+      <a href="#shapefile">Shapefile</a>
+      <a href="#routing">Routing</a>
+      <a href="#dted">DTED</a>
+      <a href="#elevation">Elevation</a>
+      <a href="#trouble">Problems</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section id="get" class="panel">
+      <h2><span>01</span> Get the data</h2>
+      <p>You need APRS Quest 1.0 downloaded from this site. If you installed 1.0 before the elevation feature was added, download it again.</p>
+      <dl class="dossier">
+        <div><dt>Roads</dt><dd><a href="https://github.com/YD1RUH/aprs-quest/releases/download/sample-data/sample-roads-indonesia.zip">sample-roads-indonesia.zip</a> · 426 MB · <b>extract it</b></dd></div>
+        <div><dt>Elevation</dt><dd><a href="https://github.com/airsoftnorge/DTED0-World/archive/refs/heads/main.zip">DTED0-World-main.zip</a> · 228 MB · <b>do not extract it</b></dd></div>
+        <div><dt>Free space</dt><dd>About 1.5 GB while downloading and extracting both</dd></div>
+      </dl>
+      <h3>SHA-256 of the road sample</h3>
+      <dl class="hashes">
+        <div><dt>sample-roads-indonesia.zip</dt><dd>d8b0a8c049bac0204d565e266e0fe0ecaea6bc1176ae15a05fd7c3013282db38</dd></div>
+      </dl>
+    </section>
+
+    <section id="shapefile" class="panel">
+      <h2><span>02</span> Load a Shapefile</h2>
+      <p>The app does not open a zipped Shapefile. Extract the ZIP first. Keep the <b>.shp</b>, <b>.dbf</b> and <b>.prj</b> files together with the same name.</p>
+      <h3>Windows</h3>
+      <ol>
+        <li>Extract the ZIP into a folder that will stay there. The app reads the files from that place.</li>
+        <li>Choose <b>File → Open GeoJSON / SHP...</b> and pick the <b>.shp</b> file. You can also drag the file onto the window.</li>
+        <li>Wait while the roads are indexed. The map then moves to the layer.</li>
+        <li>Open the <b>Map</b> tab on the left to hide, colour or remove the layer (Android: <b>Stations</b> page, then <b>Map</b>).</li>
+      </ol>
+      <h3>Android: copy from a computer (recommended)</h3>
+      <ol>
+        <li>Install the app, open it and <b>finish the setup</b>.</li>
+        <li>Connect the phone to a computer with USB file transfer.</li>
+        <li>Copy the extracted files into <b>Android/data/id.aprsquest.app/files/layers</b>.</li>
+        <li>Close the app completely and open it again. New files in that folder are loaded once.</li>
+      </ol>
+      <h3>Android: pick on the phone</h3>
+      <ol>
+        <li>Extract the ZIP with a file manager.</li>
+        <li>In the app, choose <b>File → Open GeoJSON / SHP...</b> and select the <b>.shp</b>, <b>.shx</b>, <b>.dbf</b> and <b>.prj</b> files <b>together</b>.</li>
+        <li>The app makes its own copy, so this needs about 800 MB more space.</li>
+      </ol>
+      <p class="note">Your own data works too: GeoJSON or Shapefile in WGS84, UTM or Web Mercator.</p>
+    </section>
+
+    <section id="routing" class="panel">
+      <h2><span>03</span> Plan a route</h2>
+      <ol>
+        <li>Load a road layer. The <b>ROUTE</b> button appears on the map.</li>
+        <li>Press <b>ROUTE</b>, then click point A, point B and more stops if you want.</li>
+        <li>Choose <b>Mode: vehicle</b> (obeys one-way roads) or free mode.</li>
+        <li>Press <b>ENGAGE</b>.</li>
+        <li>To save the route, right-click the map (Android: long press) and choose <b>Export GPX...</b></li>
+      </ol>
+      <p class="warn">The sample roads date from 2019. Check road signs, not only the app. Do not operate the app while driving.</p>
+    </section>
+
+    <section id="dted" class="panel">
+      <h2><span>04</span> Load DTED elevation</h2>
+      <p>Keep the DTED download as a ZIP. The app reads the cells directly from it.</p>
+      <h3>Windows</h3>
+      <ol>
+        <li>Put the ZIP in a folder that will stay there.</li>
+        <li>Tick <b>DTED</b> at the bottom left of the map.</li>
+        <li>The first time, choose the ZIP file. The app remembers it.</li>
+      </ol>
+      <h3>Android</h3>
+      <ol>
+        <li>Download the ZIP on the phone, tick <b>DTED</b> and choose the ZIP. The app makes its own copy (228 MB).</li>
+        <li>Or copy the ZIP from a computer into <b>Android/data/id.aprsquest.app/files/layers</b>, then restart the app.</li>
+      </ol>
+      <h3>On the map</h3>
+      <ul>
+        <li>Terrain appears from zoom 6. Zoom in if you see no relief.</li>
+        <li>Choose contour lines every 25, 50, 100, 150 or 200 m.</li>
+        <li>A dense road layer can hide the terrain. Hide the layer in the Map tab.</li>
+        <li>To change the data set, right-click the map (Android: long press) and choose <b>Choose DTED data...</b></li>
+      </ul>
+    </section>
+
+    <section id="elevation" class="panel">
+      <h2><span>05</span> Elevation profile and 3D</h2>
+      <ol>
+        <li>Press <b>ELEVATION</b>, then click point A and point B.</li>
+        <li>In the <b>Elevation profile</b> tab choose the height of each point: the DTED ground height, or your own value in <b>metres above sea level</b> (ground height plus antenna height).</li>
+        <li>Press <b>Show</b>. Green means clear, red means blocked.</li>
+        <li>Drag the slider to read ground, sight line and clearance along the path.</li>
+        <li>On a phone the profile opens on the Log page. Press <b>Map</b> to see the line.</li>
+      </ol>
+      <h3>3D view (while the profile is open)</h3>
+      <dl class="dossier">
+        <div><dt>Windows</dt><dd>Hold the middle button and drag to turn and tilt · left drag to move · wheel to zoom</dd></div>
+        <div><dt>Android</dt><dd>Twist two fingers to turn · drag two fingers up or down to tilt · one finger to move · pinch to zoom</dd></div>
+      </dl>
+      <p>Press <b>Back to 2D</b> to leave the 3D view.</p>
+      <p class="warn">The result is an estimate. DTED level 0 is a grid of about 900 m, and trees, buildings and the Fresnel zone are not included. With the DTED height at both ends the antennas sit on the ground, so the path is often blocked close to a point.</p>
+    </section>
+
+    <section id="trouble" class="panel">
+      <h2><span>06</span> Problems</h2>
+      <ul>
+        <li><b>No ROUTE button:</b> no line layer is loaded or it is hidden.</li>
+        <li><b>The Shapefile gives an error:</b> check that you extracted it and that .dbf and .prj are next to the .shp.</li>
+        <li><b>"Cannot read the DTED data":</b> choose the ZIP that contains the folders with .dt0 files.</li>
+        <li><b>Android did not load a copied file:</b> finish the setup first and restart the app. A file that was already handled is not loaded again: add it with the layer picker.</li>
+      </ul>
+      <p class="note">Roads © OpenStreetMap contributors (ODbL 1.0).</p>
+    </section>
+  </main>
+
+  <footer>73 DE YD1RUH · APRS QUEST 1.0 · END OF TRANSMISSION</footer>
+</body>
+</html>
