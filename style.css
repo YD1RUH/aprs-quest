@@ -42,6 +42,13 @@ a:focus-visible, button:focus-visible, [data-zoom]:focus-visible { outline: 2px 
 .hud nav a:hover { color: var(--gold); text-shadow: 0 0 8px var(--gold); }
 .clock { color: var(--mint); white-space: nowrap; font-size: 14px; }
 
+.audio { flex: none; display: flex; align-items: center; gap: 8px; }
+#music-vol { width: 90px; accent-color: var(--cyan); }
+#music { min-width: 76px; background: none; border: 1px solid var(--cyan); color: var(--cyan); padding: 3px 10px; font: 13px "Share Tech Mono", monospace; cursor: pointer; }
+#music[aria-pressed="true"] { background: var(--cyan); color: var(--bg); }
+video { display: block; width: 100%; height: auto; border: 1px solid rgba(0, 200, 255, 0.5); background: #000; }
+@media (max-width: 760px) { #music-vol { width: 56px; } }
+
 .hero {
   min-height: 100svh;
   display: flex; flex-direction: column; justify-content: center; align-items: flex-start;

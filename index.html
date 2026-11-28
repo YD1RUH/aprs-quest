@@ -21,6 +21,7 @@
   <header class="hud">
     <a class="brand" href="#top">▲ APRS QUEST</a>
     <nav>
+      <a href="#trailer">Trailer</a>
       <a href="#about">Briefing</a>
       <a href="#features">Features</a>
       <a href="#screens">Screens</a>
@@ -28,6 +29,10 @@
       <a href="#install">Install</a>
       <a href="#licence">Licence</a>
     </nav>
+    <div class="audio">
+      <button type="button" id="music" aria-pressed="true" title="8-bit theme music">♫ ON</button>
+      <input type="range" id="music-vol" min="0" max="100" value="50" aria-label="Music volume">
+    </div>
     <div class="clock"><span id="utc">--:--:--</span> UTC</div>
   </header>
 
@@ -43,6 +48,14 @@
         <a class="btn alt" href="#features">See features</a>
       </div>
       <p class="scrollhint">▼ SCROLL TO DESCEND ▼</p>
+    </section>
+
+    <section id="trailer" class="panel">
+      <h2><span>▶</span> Trailer</h2>
+      <video controls playsinline preload="none" poster="media/promo-poster.jpg" width="1280" height="720">
+        <source src="media/promo.mp4" type="video/mp4">
+        <a href="media/promo.mp4">Download the trailer</a>
+      </video>
     </section>
 
     <section id="about" class="panel">
@@ -161,6 +174,8 @@
   <footer>73 DE YD1RUH · APRS QUEST 1.0 · END OF TRANSMISSION</footer>
 
   <dialog id="lightbox"><img alt=""><form method="dialog"><button>✕ CLOSE</button></form></dialog>
+
+  <audio id="theme" src="media/theme.wav" loop preload="auto"></audio>
 
   <script src="app.js"></script>
 </body>

@@ -46,6 +46,42 @@
   });
   box.addEventListener('click', (e) => { if (e.target === box) box.close(); });
 
+  // Theme music. Browsers only allow sound after an interaction, so retry on the first ones.
+  const music = document.getElementById('theme');
+  const button = document.getElementById('music');
+  const slider = document.getElementById('music-vol');
+  const trailer = document.querySelector('video');
+  const load = (key) => { try { return localStorage.getItem(key); } catch { return null; } };
+  const keep = (key, value) => { try { localStorage.setItem(key, value); } catch { /* optional */ } };
+  let wanted = load('music') !== 'off';
+  slider.value = load('music-vol') ?? slider.value;
+  const volume = () => { music.volume = (slider.value / 100) ** 2; };
+  const label = () => {
+    button.setAttribute('aria-pressed', String(wanted));
+    // "TAP" means the browser is still waiting for a first interaction.
+    button.textContent = !wanted ? '♫ OFF' : music.paused && trailer.paused ? '♫ TAP' : '♫ ON';
+  };
+  const sync = () => {
+    if (wanted && trailer.paused) music.play().then(label, label);
+    else music.pause();
+    label();
+  };
+  button.addEventListener('click', () => {
+    // A click while autoplay is blocked starts the music instead of switching it off.
+    if (!(wanted && music.paused && trailer.paused)) wanted = !wanted;
+    keep('music', wanted ? 'on' : 'off');
+    sync();
+  });
+  slider.addEventListener('input', () => { keep('music-vol', slider.value); volume(); });
+  const unlock = (e) => {
+    if (e.target !== button && e.target !== trailer && wanted && music.paused) sync();
+  };
+  for (const type of ['pointerup', 'keydown', 'touchend']) addEventListener(type, unlock, { capture: true, passive: true });
+  // The trailer has its own sound track.
+  for (const type of ['play', 'pause', 'ended']) trailer.addEventListener(type, sync);
+  volume();
+  sync();
+
   // Background: stations on a grid, with packets hopping between neighbours in 8-bit steps.
   const canvas = document.getElementById('scene');
   const g = canvas.getContext('2d');
